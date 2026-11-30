@@ -15,7 +15,7 @@
   /* Paper from the Notebook prototype; blue-black "fountain pen" ink taken from the blog's teal links. */
   :root {
     --desk:#e7dfcf; --paper:#fbf8f1; --edge:#d9cfbc;
-    --fg:#2a241d; --muted:#746a5d; --line:#d8ccb7; --accent:#245f73; --link-icon:#506877;
+    --fg:#2a241d; --muted:#746a5d; --line:#d8ccb7; --accent:#245f73;
     --shadow:0 1px 1px rgba(60,45,25,.06), 0 3px 8px rgba(60,45,25,.06), 0 18px 40px -12px rgba(60,45,25,.22);
     --grain-blend:multiply; --grain-invert:0; --grain-opacity:.42;
     --sun:none; --moon:block;
@@ -24,7 +24,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --desk:#0d0c0a; --paper:#1b1915; --edge:#2c2822;
-      --fg:#e6dfd3; --muted:#958c7f; --line:#433a2c; --accent:#8cc0cf; --link-icon:#8fa6b4;
+      --fg:#e6dfd3; --muted:#958c7f; --line:#433a2c; --accent:#8cc0cf;
       --shadow:0 1px 1px rgba(0,0,0,.4), 0 18px 40px -10px rgba(0,0,0,.7);
       --grain-blend:screen; --grain-invert:1; --grain-opacity:.22;
       --sun:block; --moon:none;
@@ -33,7 +33,7 @@
   }
   :root[data-theme="dark"] {
     --desk:#0d0c0a; --paper:#1b1915; --edge:#2c2822;
-    --fg:#e6dfd3; --muted:#958c7f; --line:#433a2c; --accent:#8cc0cf; --link-icon:#8fa6b4;
+    --fg:#e6dfd3; --muted:#958c7f; --line:#433a2c; --accent:#8cc0cf;
     --shadow:0 1px 1px rgba(0,0,0,.4), 0 18px 40px -10px rgba(0,0,0,.7);
     --grain-blend:screen; --grain-invert:1; --grain-opacity:.22;
     --sun:block; --moon:none;
@@ -133,6 +133,7 @@
   .work p { margin-bottom:1.4em; }
   .work .yr { color:var(--muted); font-size:.8em; font-style:italic; margin-left:.35em; }
   .books li { margin-bottom:.9em; }
+  .books i + .go { margin-left:.2em; }
   .books span { display:block; color:var(--muted); font-size:.85em; }
   .note { color:var(--muted); font-size:.8em; font-style:italic; }
 
@@ -177,13 +178,16 @@
   .refs code { overflow-wrap:anywhere; }
 
   /* Projects */
-  .project-head { display:flex; align-items:center; gap:.6em; margin-bottom:.5em; }
+  .project-head { display:flex; align-items:center; gap:.45em; margin-bottom:.5em; }
+  .project-head .yr + .go { margin-left:.15em; }
+  .project-head .go + .go { margin-left:-.2em; }
   .project-head h2 { margin:0; font-size:1.12em; font-weight:600; }
   .project-head .yr { margin:0; }
-  /* External-link icon (Tabler). Slate blue in light, a lighter slate in dark. */
-  .go { display:grid; place-items:center; margin-left:.05em; padding:.15em; color:var(--link-icon); text-decoration:none; transition:color .15s; }
-  .go:hover { color:var(--accent); }
-  .go svg { width:1.05em; height:1.05em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  /* Icon links (external link, GitHub): small and gray; they grow slightly on hover. */
+  .go { display:inline-flex; align-items:center; justify-content:center; padding:.2em; vertical-align:-.12em; color:var(--muted); text-decoration:none; transition:color .15s, transform .15s; }
+  .go:hover, .go:focus-visible { color:color-mix(in srgb, var(--muted) 55%, var(--fg)); transform:scale(1.2); }
+  .go svg { width:.8em; height:.8em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  @media (prefers-reduced-motion: reduce) { .go:hover, .go:focus-visible { transform:none; } }
   .project p { font-size:.95em; line-height:1.75; }
   .shot { margin:1.4em 0 0; }
   .shot img { display:block; width:100%; height:auto; border-radius:6px; box-shadow:0 1px 2px rgba(40,30,15,.12), 0 10px 28px -10px rgba(40,30,15,.35); }
@@ -272,8 +276,10 @@
             <h2>Tabula</h2>
             <span class="yr">2026</span>
             <a class="go" href="https://tabula-atlas.pages.dev/" target="_blank" rel="noopener" aria-label="Open Tabula" title="Open Tabula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg></a>
+            <a class="go" href="https://github.com/Gjl1u9/tabula" target="_blank" rel="noopener" aria-label="Tabula on GitHub" title="Tabula on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"/></svg></a>
           </div>
           <p>Before reading a book, I often wish I could see a map of it first: its core ideas, how they connect, and how the whole argument unfolds. Tabula turns a book, or a whole field, into a map you can explore, so you can see the big picture before diving in.</p>
+          <p>It’s an open-source desktop app built to work with coding agents: an agent such as Claude Code reads the material and builds the map, and Tabula is where you explore it.</p>
           <figure class="shot">
             <img src="img/tabula.webp" width="1854" height="1158" loading="lazy" alt="Tabula showing a concept map of What Is Real? by Adam Becker: concepts grouped into themed regions with links between them on the left, and the selected concept, Bohm’s Pilot-Wave Interpretation, explained on the right.">
             <figcaption>A concept map of <i>What Is Real?</i> by Adam Becker</figcaption>
@@ -285,15 +291,14 @@
         <h1>Reading</h1>
         <p class="label">On the desk</p>
         <ul class="books">
-          <li><i>The Dream Machine</i><span>M. Mitchell Waldrop</span></li>
-          <li><i>Deep Learning with Python</i><span>François Chollet</span></li>
+          <li><i>The Dream Machine</i><a class="go" href="https://press.stripe.com/the-dream-machine" target="_blank" rel="noopener" aria-label="The Dream Machine at Stripe Press" title="The Dream Machine at Stripe Press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg></a><span>M. Mitchell Waldrop</span></li>
+          <li><i>Deep Learning with Python</i><a class="go" href="https://deeplearningwithpython.io/" target="_blank" rel="noopener" aria-label="Deep Learning with Python, read online" title="Deep Learning with Python, read online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg></a><span>François Chollet &amp; Matthew Watson</span></li>
         </ul>
       </section>
 
       <section data-panel="about" data-folio="v" hidden>
         <h1>About</h1>
-        <p>A personal space for wrestling with AI anxiety.</p>
-        <p>Write a short bio here.</p>
+        <p>Hi，我是 Andrew。這個空間用來記錄一些我感興趣的事物。</p>
       </section>
 
       <section class="entry" data-panel="great-work" data-parent="writing" data-folio="ii" hidden>
