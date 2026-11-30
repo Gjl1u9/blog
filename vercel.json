@@ -1,5 +1,6 @@
 {
-  "buildCommand": "bundle exec jekyll build",
-  "outputDirectory": "_site",
-  "installCommand": "bundle install"
+  "framework": null,
+  "installCommand": "echo 'No install step: plain static site'",
+  "buildCommand": "echo 'No build step: plain static site'",
+  "outputDirectory": "public"
 }

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew</title>
+<meta name="description" content="Andrew’s personal site: writing, projects, and what I’m reading.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  /* Paper from the Notebook prototype; blue-black "fountain pen" ink taken from the blog's teal links. */
+  :root {
+    --desk:#e7dfcf; --paper:#fbf8f1; --edge:#d9cfbc;
+    --fg:#2a241d; --muted:#746a5d; --line:#d8ccb7; --accent:#245f73; --link-icon:#506877;
+    --shadow:0 1px 1px rgba(60,45,25,.06), 0 3px 8px rgba(60,45,25,.06), 0 18px 40px -12px rgba(60,45,25,.22);
+    --grain-blend:multiply; --grain-invert:0; --grain-opacity:.42;
+    --sun:none; --moon:block;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --desk:#0d0c0a; --paper:#1b1915; --edge:#2c2822;
+      --fg:#e6dfd3; --muted:#958c7f; --line:#433a2c; --accent:#8cc0cf; --link-icon:#8fa6b4;
+      --shadow:0 1px 1px rgba(0,0,0,.4), 0 18px 40px -10px rgba(0,0,0,.7);
+      --grain-blend:screen; --grain-invert:1; --grain-opacity:.22;
+      --sun:block; --moon:none;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --desk:#0d0c0a; --paper:#1b1915; --edge:#2c2822;
+    --fg:#e6dfd3; --muted:#958c7f; --line:#433a2c; --accent:#8cc0cf; --link-icon:#8fa6b4;
+    --shadow:0 1px 1px rgba(0,0,0,.4), 0 18px 40px -10px rgba(0,0,0,.7);
+    --grain-blend:screen; --grain-invert:1; --grain-opacity:.22;
+    --sun:block; --moon:none;
+    color-scheme:dark;
+  }
+
+  ::selection { background:color-mix(in srgb, var(--accent) 22%, transparent); }
+  [hidden] { display:none !important; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; padding:6vh 20px 8vh;
+    background:var(--desk); color:var(--fg);
+    font:400 19px/1.75 Newsreader, "Noto Serif TC", Georgia, serif; font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
+    transition:background-color .25s, color .25s;
+  }
+
+  /* The sheet */
+  .sheet {
+    position:relative; isolation:isolate;
+    max-width:56rem; margin:0 auto; padding:3rem 3.4rem 2rem;
+    background:var(--paper); border:1px solid var(--edge); border-radius:2px;
+    box-shadow:var(--shadow);
+    text-shadow:0 0 .35px color-mix(in srgb, currentColor 60%, transparent);
+    transition:background-color .25s, border-color .25s;
+  }
+  .sheet::before {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .16 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    mix-blend-mode:var(--grain-blend); opacity:var(--grain-opacity); filter:invert(var(--grain-invert));
+  }
+
+  p { margin:0 0 1em; text-wrap:pretty; }
+  a { color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-decoration-thickness:1.5px; text-underline-offset:4px; transition:color .15s, text-decoration-color .15s; }
+  a:hover { color:var(--accent); text-decoration-color:var(--accent); }
+  .ico { width:.85em; height:.85em; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; vertical-align:-.08em; }
+
+  /* Masthead: site title on the left (as on the blog), tabs on the right. */
+  .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem 1.5rem; padding-bottom:1.3rem; border-bottom:1px solid var(--line); }
+  .brand { display:flex; flex-direction:column; text-decoration:none; line-height:1.25; }
+  .brand b { font-weight:500; font-size:1.1em; letter-spacing:.01em; }
+  .brand small { color:var(--muted); font-size:.62em; letter-spacing:.14em; text-transform:uppercase; }
+  nav { display:flex; align-items:baseline; gap:1.15rem; font-style:italic; font-size:.85em; }
+  nav a { position:relative; color:var(--muted); text-decoration:none; }
+  nav a:hover { color:var(--fg); }
+  /* Active tab: the matte, slightly rough line in a tone close to the paper. */
+  nav a[aria-current="page"] { color:var(--fg); }
+  nav a[aria-current="page"]::after { content:""; position:absolute; left:0; right:0; bottom:-4px; height:3px; pointer-events:none;
+    background:color-mix(in srgb, var(--muted) 60%, var(--paper));
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='12'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E") 0 0/80px 12px;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='12'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E") 0 0/80px 12px; }
+  .theme { align-self:center; display:grid; place-items:center; padding:0 0 0 1rem; border:0; border-left:1px solid var(--line); background:none; color:var(--muted); cursor:pointer; transition:color .15s; }
+  .theme:hover { color:var(--accent); }
+  .theme svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; }
+  .theme .sun { display:var(--sun); }
+  .theme .moon { display:var(--moon); }
+
+  /* Two columns, like the blog: an author card, then the page. */
+  .cols { display:grid; grid-template-columns:11.5rem minmax(0,1fr); gap:3.2rem; padding-top:2.6rem; }
+  .author { position:sticky; top:2rem; align-self:start; font-size:.85em; line-height:1.6; }
+  .author .name { margin:0 0 .35em; font-size:1.25em; font-weight:500; }
+  .author .bio { color:var(--muted); font-style:italic; }
+  .author ul { margin:1.2em 0 0; padding:1em 0 0; border-top:1px solid var(--line); list-style:none; }
+  .author li { margin:.15em 0; }
+  .author li a { display:inline-flex; align-items:center; gap:.45em; color:var(--muted); text-decoration:none; }
+  .author li a:hover { color:var(--accent); }
+
+  main { min-height:52vh; padding-bottom:2.4rem; }
+  section { animation:in .4s ease both; }
+  @keyframes in { from { opacity:0; transform:translateY(5px); } }
+  @media (prefers-reduced-motion: reduce) { section { animation:none; } }
+  h1 { margin:0 0 1.2em; font-size:1.45em; font-weight:500; line-height:1.3; letter-spacing:-.01em; }
+  .label { margin:0 0 1.4em; color:var(--muted); font-size:.68em; letter-spacing:.16em; text-transform:uppercase; }
+
+  /* Recent posts: blog-style entries (title, meta, excerpt), set like a printed journal. */
+  .post { margin:0 0 2.1em; }
+  .post h2 { margin:0; font-size:1.12em; font-weight:600; line-height:1.45; }
+  .post h2 a { color:var(--accent); text-decoration-color:color-mix(in srgb, var(--accent) 30%, transparent); }
+  .post h2 a:hover { text-decoration-color:var(--accent); }
+  .meta { display:flex; flex-wrap:wrap; align-items:center; gap:.2em .5em; margin:.25em 0 .55em; color:var(--muted); font-size:.72em; font-style:italic; }
+  .meta .sep { opacity:.6; }
+  .excerpt { margin:0; font-size:.9em; color:color-mix(in srgb, var(--fg) 86%, var(--paper)); }
+  .more { font-size:.8em; font-style:italic; }
+
+  /* Writing: categories as a contents page with dotted leaders. */
+  .cats { display:flex; flex-wrap:wrap; gap:.4em 1.2em; margin:0 0 2.2em; font-size:.85em; }
+  .cats a { text-decoration:none; color:var(--muted); }
+  .cats a:hover { color:var(--accent); }
+  .cats sup { font-size:.7em; margin-left:.15em; font-style:italic; }
+  h3 { margin:1.6em 0 .5em; font-size:.68em; font-weight:400; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  ul { margin:0 0 1.2em; padding:0; list-style:none; }
+  .toc li { display:flex; align-items:baseline; gap:.5rem; padding:.22rem 0; }
+  .toc .dots { flex:1 1 1.5rem; min-width:1.5rem; border-bottom:1.5px dotted color-mix(in srgb, var(--muted) 50%, transparent); transform:translateY(-.3em); }
+  .toc .rt { flex:none; color:var(--muted); font-size:.74em; font-style:italic; }
+
+  .work p { margin-bottom:1.4em; }
+  .work .yr { color:var(--muted); font-size:.8em; font-style:italic; margin-left:.35em; }
+  .books li { margin-bottom:.9em; }
+  .books span { display:block; color:var(--muted); font-size:.85em; }
+  .note { color:var(--muted); font-size:.8em; font-style:italic; }
+
+  /* Foot: the blog's "Follow" row, set small, plus a folio. */
+  footer { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding-top:1.1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.72em; }
+  .follow { display:flex; flex-wrap:wrap; align-items:center; gap:.4em 1.1em; letter-spacing:.12em; text-transform:uppercase; }
+  .follow a { display:inline-flex; align-items:center; gap:.4em; text-decoration:none; }
+  .folio { font-style:italic; font-size:1.2em; font-variant-numeric:oldstyle-nums; letter-spacing:.04em; }
+
+  /* Article pages */
+  .back { display:inline-block; margin-bottom:1.6em; color:var(--muted); font-size:.78em; font-style:italic; text-decoration:none; }
+  .back:hover { color:var(--accent); }
+  .entry > h1 { margin-bottom:.35em; }
+  .entry > .meta { margin:0 0 2.4em; padding-bottom:1.4em; border-bottom:1px solid var(--line); }
+  .prose { font-size:.95em; line-height:1.9; }
+  .prose p { margin:0 0 1.15em; }
+  .prose a { text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); }
+  .prose h2 { margin:2.2em 0 .8em; font-size:1.1em; font-weight:600; line-height:1.5; }
+  .prose strong { font-weight:600; }
+
+  /* Quote: an indented passage with a hairline in ink, set in Newsreader italic. */
+  .prose blockquote { margin:1.6em 0; padding:.1em 0 .1em 1.3em; border-left:2px solid color-mix(in srgb, var(--accent) 40%, var(--paper)); font-style:italic; line-height:1.7; color:color-mix(in srgb, var(--fg) 80%, var(--paper)); }
+  .prose blockquote p { margin:0 0 .6em; }
+  .prose blockquote p:last-child { margin-bottom:0; }
+  .prose blockquote.aside { font-style:normal; font-size:.92em; padding:.9em 1.1em; border:1px dashed var(--line); border-left:2px solid color-mix(in srgb, var(--accent) 40%, var(--paper)); background:color-mix(in srgb, var(--fg) 2.5%, transparent); }
+
+  /* Inline code: a small typewritten chip, matte, sitting on the paper. */
+  code { font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:.8em; text-shadow:none; }
+  :not(pre) > code { padding:.12em .38em; border-radius:3px; background:color-mix(in srgb, var(--fg) 6%, transparent); border:1px solid color-mix(in srgb, var(--fg) 9%, transparent); overflow-wrap:anywhere; }
+  .prose h2 code { font-size:.85em; }
+
+  /* Code block: a slightly darker card laid on the page, with its language in the corner. */
+  .prose pre { position:relative; margin:1.4em 0 1.6em; padding:1.1em 1.3em; overflow-x:auto; border:1px solid var(--line); border-radius:3px; background:color-mix(in srgb, var(--fg) 4%, transparent); line-height:1.65; }
+  .prose pre code { font-size:.78em; }
+  .prose pre[data-lang]::before { content:attr(data-lang); position:absolute; top:.45em; right:.8em; color:var(--muted); font:italic .62em Newsreader, serif; letter-spacing:.06em; }
+
+  .refs-label { margin:1.6em 0 .4em !important; color:var(--muted); font-size:.72em; letter-spacing:.14em; text-transform:uppercase; }
+  .refs { margin:0 0 1.6em; padding-left:1.2em; list-style:disc; font-size:.85em; line-height:1.75; color:color-mix(in srgb, var(--fg) 86%, var(--paper)); }
+  .refs li { margin:.3em 0; }
+  .refs li::marker { color:var(--muted); }
+  .refs ul { margin:.25em 0 .1em; padding-left:1.2em; list-style:circle; }
+  .refs code { overflow-wrap:anywhere; }
+
+  /* Projects */
+  .project-head { display:flex; align-items:center; gap:.6em; margin-bottom:.5em; }
+  .project-head h2 { margin:0; font-size:1.12em; font-weight:600; }
+  .project-head .yr { margin:0; }
+  /* External-link icon (Tabler). Slate blue in light, a lighter slate in dark. */
+  .go { display:grid; place-items:center; margin-left:.05em; padding:.15em; color:var(--link-icon); text-decoration:none; transition:color .15s; }
+  .go:hover { color:var(--accent); }
+  .go svg { width:1.05em; height:1.05em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .project p { font-size:.95em; line-height:1.75; }
+  .shot { margin:1.4em 0 0; }
+  .shot img { display:block; width:100%; height:auto; border-radius:6px; box-shadow:0 1px 2px rgba(40,30,15,.12), 0 10px 28px -10px rgba(40,30,15,.35); }
+  .shot figcaption { margin-top:.8em; color:var(--muted); font-size:.75em; font-style:italic; text-align:center; }
+
+  @media (max-width:760px) {
+    .cols { grid-template-columns:minmax(0,1fr); gap:0; padding-top:1.8rem; }
+    .author { position:static; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 .8em; margin-bottom:2.2rem; padding-bottom:1.2rem; border-bottom:1px solid var(--line); }
+    .author .name { margin:0; font-size:1.1em; }
+    .author .bio { margin:0; flex:1 1 12rem; }
+    .author ul { display:flex; gap:1.1em; width:100%; margin:.5em 0 0; padding:0; border:0; }
+  }
+  @media (max-width:560px) {
+    body { padding:0; font-size:17.5px; }
+    .sheet { border:0; border-radius:0; box-shadow:none; min-height:100vh; padding:2rem 20px 1.6rem; }
+    nav { gap:.95rem; }
+    .toc li { flex-wrap:wrap; column-gap:.5rem; row-gap:0; }
+    .toc .dots { display:none; }
+    .toc li a { flex:1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+</svg>
+
+<article class="sheet">
+  <header class="top">
+    <a class="brand" href="#home" data-tab="home"><b>Andrew</b><small>Personal Site</small></a>
+    <nav>
+      <a href="#writing" data-tab="writing">Writing</a>
+      <a href="#projects" data-tab="projects">Projects</a>
+      <a href="#reading" data-tab="reading">Reading</a>
+      <a href="#about" data-tab="about">About</a>
+      <button class="theme" type="button" aria-label="Switch color theme">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="cols">
+    <aside class="author">
+      <p class="name">Andrew</p>
+      <p class="bio">A personal space for wrestling with AI anxiety.</p>
+      <ul>
+        <li><a href="#"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <section data-panel="home" data-folio="i">
+        <p class="label">Recent posts</p>
+        <article class="post">
+          <h2><a href="#great-work">How to do a great work</a></h2>
+          <div class="meta"><svg class="ico"><use href="#i-clock"/></svg>1 minute read<span class="sep">·</span>Musings</div>
+          <p class="excerpt">一如既往的宅在家的日子，今天看了 Paul Graham 的 How to do a great work，好像是創業者必看的吧，但對我來說，只是想一窺身為一個頂尖創業家、教育者，引領了無數的頂尖新創公司的大神是怎麼思考的。</p>
+        </article>
+        <article class="post">
+          <h2><a href="#executor">Source code exploration — Executor</a></h2>
+          <div class="meta"><svg class="ico"><use href="#i-clock"/></svg>1 minute read<span class="sep">·</span>Code</div>
+          <p class="excerpt">最近看到一個開源專案（今年度被 YC 錄取），叫 Executor。該專案的核心想法是：整合不同的 Agent（Claude Code、Codex）到統一的 MCP server，支援不同的 API（OpenAPI、GraphQL、MCP），藉此就不用每個 Agent 重複設定一份憑證……</p>
+        </article>
+        <a class="more" href="#writing">All writing →</a>
+      </section>
+
+      <section data-panel="writing" data-folio="ii" hidden>
+        <h1>Writing</h1>
+        <div class="cats"><a href="#writing">Musings<sup>1</sup></a><a href="#writing">Code<sup>1</sup></a></div>
+        <h3>Musings</h3>
+        <ul class="toc">
+          <li><a href="#great-work">How to do a great work</a><span class="dots"></span><span class="rt">Sep 23</span></li>
+        </ul>
+        <h3>Code</h3>
+        <ul class="toc">
+          <li><a href="#executor">Source code exploration — Executor</a><span class="dots"></span><span class="rt">Sep 19</span></li>
+        </ul>
+      </section>
+
+      <section class="work" data-panel="projects" data-folio="iii" hidden>
+        <h1>Projects</h1>
+        <article class="project">
+          <div class="project-head">
+            <h2>Tabula</h2>
+            <span class="yr">2026</span>
+            <a class="go" href="https://tabula-atlas.pages.dev/" target="_blank" rel="noopener" aria-label="Open Tabula" title="Open Tabula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg></a>
+          </div>
+          <p>Before reading a book, I often wish I could see a map of it first: its core ideas, how they connect, and how the whole argument unfolds. Tabula turns a book, or a whole field, into a map you can explore, so you can see the big picture before diving in.</p>
+          <figure class="shot">
+            <img src="img/tabula.webp" width="1854" height="1158" loading="lazy" alt="Tabula showing a concept map of What Is Real? by Adam Becker: concepts grouped into themed regions with links between them on the left, and the selected concept, Bohm’s Pilot-Wave Interpretation, explained on the right.">
+            <figcaption>A concept map of <i>What Is Real?</i> by Adam Becker</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section data-panel="reading" data-folio="iv" hidden>
+        <h1>Reading</h1>
+        <p class="label">On the desk</p>
+        <ul class="books">
+          <li><i>The Dream Machine</i><span>M. Mitchell Waldrop</span></li>
+          <li><i>Deep Learning with Python</i><span>François Chollet</span></li>
+        </ul>
+      </section>
+
+      <section data-panel="about" data-folio="v" hidden>
+        <h1>About</h1>
+        <p>A personal space for wrestling with AI anxiety.</p>
+        <p>Write a short bio here.</p>
+      </section>
+
+      <section class="entry" data-panel="great-work" data-parent="writing" data-folio="ii" hidden>
+        <a class="back" href="#writing">← Writing</a>
+        <h1>How to do a great work</h1>
+        <div class="meta"><time datetime="2026-09-23">September 23, 2026</time><span class="sep">·</span><svg class="ico"><use href="#i-clock"/></svg>1 minute read<span class="sep">·</span>Musings</div>
+        <div class="prose">
+<p>一如既往的宅在家的日子，今天看了 Paul Graham 的 <a href="https://paulgraham.com/greatwork.html">How to do a great work</a>，好像是創業者必看的吧，但對我來說，只是想一窺身為一個頂尖創業家、教育者，引領了無數的頂尖新創公司的大神是怎麼思考的。</p>
+<p>其實與其說這篇文章對我有多大的啟發，不如說看完了這篇後，讓我重新面對自己各種缺陷、開始更誠實地正視自己。</p>
+<p>比較印象深刻的像是：如果要做出 great work 就必須要真誠地做自己，而要克服 intellectually dishonest 其中一個方法就是勇敢地承認錯誤，看起來像老生常談，但對很多人來說（包括我自己），承認錯誤有時彷彿就是承認自己無知，下意識地會用各種方式去掩蓋它。這些用來掩飾錯誤的能量，本來都可以拿來理解問題、修正方向，或繼續把事情做好，PG 說，承認自己錯了之後，你就自由了；在那之前，你必須一直背負著那個錯誤。</p>
+<blockquote>
+  <p><em>To see new ideas, you need an exceptionally sharp eye for the truth. You’re trying to see more truth than others have seen so far. And how can you have a sharp eye for the truth if you’re intellectually dishonest?</em></p>
+</blockquote>
+<blockquote>
+  <p><em>Affectation is in effect to pretend that someone other than you is doing the work. You adopt an impressive but fake persona, and while you’re pleased with the impressiveness, the fakeness is what shows in the work.</em></p>
+</blockquote>
+<p>還有像是，年輕人常會把所有事情都當成同等重要，這反而會分散掉可以專注在真正重要的時間與精力。所以… ，要懂的取捨！</p>
+<blockquote>
+  <p><em>The young know all the things that could matter, but not their relative importance. So they worry equally about everything, when they should worry much more about a few things and hardly at all about the rest.</em></p>
+</blockquote>
+<p>PG 先生對事物的本質也有獨到的理解（不愧是懂科學與藝術的人），他對於卓越的事物的想法是，它們本質往往都是簡單的，並且是 tool-like：可以為他人創造更多的價值，而不僅僅是這個東西本身有價值而已。</p>
+<blockquote>
+  <p><em>Great work will often be tool-like in the sense of being something others build on. So it’s a good sign if you’re creating ideas that others could use, or exposing questions that others could answer. The best ideas have implications in many different areas.</em></p>
+</blockquote>
+<blockquote>
+  <p><em>if you’re trying to build a powerful tool, make it gratuitously unrestrictive.</em></p>
+</blockquote>
+<p>還有像是，偉大的點子往往建立在對你感興趣的領域有一定深度的理解，自然而然地從中獲得新問題啟發，並專注地解決這些問題，而這個過程正是原創性 (originality) 的來源；刻意去追求原創反而容易迷失，同樣地，如果只有一股腦的野心，並用這個衝勁去找問題，也是容易失敗的。</p>
+<blockquote>
+  <p><em>Original ideas don’t come from trying to have original ideas. They come from trying to build or understand something slightly too difficult.</em></p>
+</blockquote>
+<p>好奇心是追求卓越的起點，它會自然而然帶領你學習新技能、找到新問題，同時讓你保持熱情，持續地迭代你的想法，而不需要過度的計劃，很快你就會發現，你已經走得比想像中的更遠的。</p>
+        </div>
+      </section>
+
+      <section class="entry" data-panel="executor" data-parent="writing" data-folio="ii" hidden>
+        <a class="back" href="#writing">← Writing</a>
+        <h1>Source code exploration — Executor</h1>
+        <div class="meta"><time datetime="2026-09-19">September 19, 2026</time><span class="sep">·</span><svg class="ico"><use href="#i-clock"/></svg>1 minute read<span class="sep">·</span>Code</div>
+        <div class="prose">
+<p>最近看到一個開源專案（今年度被YC錄取），叫 <a href="https://executor.sh/s-organization-qet2">Executor</a>。該專案的核心想法是：整合不同的 Agent (Claude Code, Codex) 到統一的 MCP server，支援不同的 API (openAPI, graphQL, MCP)，藉此就不用每個 Agent 重複設定一份憑證。
+整體想法蠻酷的，所以我把整個專案fork下來，當作練手。
+整個專案大約有20萬行代碼，並且極有可能大量由agent產生的，因此我不打算逐行去閱讀（那可能我會先瘋掉），所以我會嘗試藉由 Claude code 來理解整個專案。</p>
+<p>整個專案核心代碼都放在 <code>package/</code>。</p>
+<h2>Agent 連上 Executor：<code>createExecutorMcpServer</code></h2>
+<p>Agent（Claude Code、Codex…）要用 executor 的第一步，是連上一個 MCP server。這個 server 是用 <code>createExecutorMcpServer</code> 來組裝一台 server，內部透過 <code>registerTool</code> 註冊了execute, skill, resume（核心三個,另外還有依設定開關的 artifact 和 search 相關工具）。建立 session 後，Agent 會透過 MCP 所定義的 <code>tools/list</code>、<code>tools/call</code> 來呼叫這些工具。整體架構是 code mode，當 agent 透過 skills 定義好的標準格式，例如：<code>tools.github.repos.delete(...)</code>，會將這些 code 丟到 <code>execute</code> function 裡面。</p>
+<blockquote class="aside">
+  <p><strong>PS:</strong> code mode</p>
+  <p>The pattern where an LLM writes TypeScript/JavaScript that calls into a pre-registered set of tools, executed in a sandbox.</p>
+</blockquote>
+<p class="refs-label">實作參考</p>
+<ul class="refs">
+  <li><code>createExecutorMcpServer</code> 函式本體（到 <code>new McpServer(...)</code> 為止）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1111-L1230">packages/hosts/mcp/src/tool-server.ts:1111-1230</a></li>
+  <li><code>ExecutorMcpServerConfig</code> 型別定義（config 二選一：<code>ExecutionEngineConfig</code> 或現成的 <code>engine</code>）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L275-L279">packages/hosts/mcp/src/tool-server.ts:275-279</a></li>
+  <li><code>registerTool("execute", ...)</code>：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1551-L1563">packages/hosts/mcp/src/tool-server.ts:1551-1563</a></li>
+  <li><code>registerTool("skills", ...)</code>：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1566-L1591">packages/hosts/mcp/src/tool-server.ts:1566-1591</a></li>
+  <li><code>registerTool("resume", ...)</code>（model 模式 / browser 模式兩種版本）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1599-L1644">packages/hosts/mcp/src/tool-server.ts:1599-1644</a></li>
+  <li><code>skills</code> 文件內容本體（<code>execute</code> / <code>create-artifact</code> / <code>artifact-style</code> 三篇 markdown）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/skills.ts#L16-L657">packages/core/execution/src/skills.ts:16-657</a></li>
+  <li><code>execute</code> 標準呼叫格式 <code>tools.&lt;integration&gt;.&lt;owner&gt;.&lt;connection&gt;.&lt;tool&gt;(args)</code> 的規則定義：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/skills.ts#L57">packages/core/execution/src/skills.ts:57</a></li>
+  <li>session 真正建立的地方（<code>server.connect(transport)</code>，stdio 範例）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/apps/local/src/mcp.ts#L310-L313">apps/local/src/mcp.ts:310-313</a></li>
+  <li>“code mode” 一詞的專案自身定義：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/kernel/core/README.md#L3">packages/kernel/core/README.md:3</a></li>
+</ul>
+<p>延續前面，把 code 丟進沙盒之前，先製造一個 invoker（透過 <code>makeFullInvoker</code>）</p>
+<pre data-lang="typescript"><code>const invoker = makeFullInvoker(
+  executor,
+  { onElicitation: elicitationHandler },
+  toolDiscoveryProvider,
+);</code></pre>
+<p>然後把 code、invoker 丟進去沙盒</p>
+<pre data-lang="typescript"><code>fiber = yield* Effect.forkDetach(
+  codeExecutor.execute(code, invoker)
+);</code></pre>
+<p>而在沙盒執行的code會透過 JS Proxy 來 call invoke，這個 inovke 方法實際主要吃兩個參數：path, args，初步會先檢查是不是search、executor.integrations.list、describe.tool，這些都是預先定義內部，如果都不是,就轉給內層 <code>makeExecutorToolInvoker</code>，再進入 <code>executor.execute</code> 的 6 道安檢流程，通過後才會真的打外部 API。</p>
+<p class="refs-label">實作參考</p>
+<ul class="refs">
+  <li><code>makeFullInvoker</code> 定義（外層包裝：攔截 <code>search</code>/<code>executor.integrations.list</code>/<code>describe.tool</code>，其餘轉給內層）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L317-L321">packages/core/execution/src/engine.ts:317-321</a></li>
+  <li><code>makeFullInvoker</code> 呼叫 + <code>forkDetach</code> 進沙盒（就是上面兩段 code 的原文）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L697-L704">packages/core/execution/src/engine.ts:697-704</a></li>
+  <li>沙盒內把 <code>tools.xxx.yyy(...)</code> 轉成 <code>invoke({ path, args })</code> 的 JS Proxy（以 quickjs runtime 為例，其他 runtime 各自有一份）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/kernel/runtime-quickjs/src/index.ts#L230">packages/kernel/runtime-quickjs/src/index.ts:230</a></li>
+  <li><code>invoke({ path, args })</code> 本體、三個分支的起點：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L324">packages/core/execution/src/engine.ts:324</a>
+    <ul>
+      <li><code>path === "search"</code> 分支：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L325-L377">engine.ts:325-377</a></li>
+      <li><code>path === "executor.integrations.list"</code> 分支：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L378">engine.ts:378</a>（起點）</li>
+      <li><code>path === "describe.tool"</code> 分支：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L425">engine.ts:425</a>（起點）</li>
+    </ul>
+  </li>
+  <li>三個分支都沒中，轉給內層 <code>base.invoke({ path, args })</code>（即 <code>makeExecutorToolInvoker</code>，真正跨出沙盒、呼叫 <code>executor.execute</code> 的地方）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L460">engine.ts:460</a> / 定義於 <a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/tool-invoker.ts#L307">tool-invoker.ts:307</a></li>
+  <li><code>executor.execute</code> 的 6 道安檢流程入口：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6231-L6291">packages/core/sdk/src/executor.ts:6231-6291</a></li>
+</ul>
+<p>這相關流程放在 <code>packages/core/sdk/src/executor.ts</code>，在真正打出api之前，會先做去fetch這支工具的相關資訊，例如使用者設定的 policyRules，並確認該操作是否有需要觸發使用者確認 (enforce approval)，確認後才去做 crendential resolution，把對應的 token 撈出來。</p>
+<p>其他像是有做 Single-flight refresh gate，來確保同一時間只能有一個程序去 refresh token（大概是透過 Effect 的 <code>Deferred</code> 去做）來避免 race condition。</p>
+<p class="refs-label">實作參考</p>
+<ul class="refs">
+  <li>三路並行預讀（toolRow / policyRules / connectionRow 用 <code>Effect.forkChild</code> 平行發出）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6298-L6391">engine.ts 概念對應，實際在 executor.ts 6298-6391</a></li>
+  <li><code>approvalRequired</code> / <code>enforceApproval</code> 定義：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6152-L6186">executor.ts:6152-6186</a></li>
+  <li><code>enforceApproval</code> 實際被呼叫、擋住後續流程的地方：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6452">executor.ts:6452</a></li>
+  <li>credential resolution（<code>enforceApproval</code> 過關後才啟動的 <code>valuesFiber</code>）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6477-L6486">executor.ts:6477-6486</a></li>
+  <li>Single-Flight Refresh Gate 型別 + 建立：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L256-L269">executor.ts:256-269</a></li>
+  <li>Gate 的 key 產生方式（<code>connectionKey</code>）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L2204-L2205">executor.ts:2204-2205</a></li>
+  <li>核心邏輯 <code>refreshConnectionToken</code>（查 Map → 排隊等 / 發起 + <code>forkDetach</code>）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L2897-L2943">executor.ts:2897-2943</a></li>
+  <li>Policies 設定頁面（截圖裡那個 UI，讓使用者自己新增 policy）：搜尋 <code>packages/react/src</code> 底下 policy 相關 route/component（尚未逐行核對，之後可補精確行號）</li>
+</ul>
+<p>最後，呼叫 <code>invokeWith(values)</code> 把 credential resolution + integration 設定塞進<code>credential</code> 連同 <code>args</code> 參數一起交給 <code>invokeTool(...)</code>。再把 api 轉交給對應 plugin 的 <code>backing.ts</code>，以 openAPI 為例，這裡描述了該工具對應哪個http method、path。</p>
+<p class="refs-label">實作參考</p>
+<ul class="refs">
+  <li><code>invokeWith</code> / <code>invokeTool(...)</code> 交接點：<a href="https://github.com/cjumeow/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src">packages/core/sdk/src/</a></li>
+  <li>OpenAPI plugin 的 <code>invokeTool</code> 轉接層：<a href="https://github.com/cjumeow/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/openapi/src/sdk">packages/plugins/openapi/src/sdk/</a>（<code>plugin.ts</code> 薄轉接、<code>backing.ts</code> 查 operation binding + 渲染 credential、<code>invoke.ts</code> 組 request + 真正 <code>client.execute</code>）</li>
+  <li>其他協定的對照組（同一個 <code>invokeTool</code> 介面，換掉協定細節）：<a href="https://github.com/cjumeow/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/mcp/src/sdk">packages/plugins/mcp/src/sdk/</a>、<a href="https://github.com/cjumeow/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/graphql/src/sdk">packages/plugins/graphql/src/sdk/</a></li>
+</ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="follow">Follow
+      <a href="#"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a>
+    </div>
+    <span class="folio">i</span>
+  </footer>
+</article>
+<script>
+  const panels = [...document.querySelectorAll('[data-panel]')];
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  const folio = document.querySelector('.folio');
+  function show(scroll) {
+    const want = location.hash.slice(1);
+    const panel = panels.find((p) => p.dataset.panel === want) || panels[0];
+    const id = panel.dataset.parent || panel.dataset.panel;
+    panels.forEach((p) => (p.hidden = p !== panel));
+    tabs.forEach((a) => (a.dataset.tab === id && id !== 'home' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    folio.textContent = panel.dataset.folio;
+    if (scroll) window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', () => show(true));
+  show(false);
+
+  const root = document.documentElement;
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const effective = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+  const themeBtn = document.querySelector('.theme');
+  const label = () => themeBtn.setAttribute('aria-label', effective() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  themeBtn.addEventListener('click', () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+  systemDark.addEventListener('change', label);
+  label();
+</script>
+</body>
+</html>
