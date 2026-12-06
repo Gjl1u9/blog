@@ -234,9 +234,9 @@
   <div class="cols">
     <aside class="author">
       <p class="name">Andrew</p>
-      <p class="bio">A personal space for wrestling with AI anxiety.</p>
+      <p class="bio">Notes on software systems, AI agents, and how things work</p>
       <ul>
-        <li><a href="#"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a></li>
+        <li><a href="https://github.com/Gjl1u9"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a></li>
       </ul>
     </aside>
 
@@ -351,15 +351,15 @@
 </blockquote>
 <p class="refs-label">實作參考</p>
 <ul class="refs">
-  <li><code>createExecutorMcpServer</code> 函式本體（到 <code>new McpServer(...)</code> 為止）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1111-L1230">packages/hosts/mcp/src/tool-server.ts:1111-1230</a></li>
-  <li><code>ExecutorMcpServerConfig</code> 型別定義（config 二選一：<code>ExecutionEngineConfig</code> 或現成的 <code>engine</code>）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L275-L279">packages/hosts/mcp/src/tool-server.ts:275-279</a></li>
-  <li><code>registerTool("execute", ...)</code>：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1551-L1563">packages/hosts/mcp/src/tool-server.ts:1551-1563</a></li>
-  <li><code>registerTool("skills", ...)</code>：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1566-L1591">packages/hosts/mcp/src/tool-server.ts:1566-1591</a></li>
-  <li><code>registerTool("resume", ...)</code>（model 模式 / browser 模式兩種版本）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1599-L1644">packages/hosts/mcp/src/tool-server.ts:1599-1644</a></li>
-  <li><code>skills</code> 文件內容本體（<code>execute</code> / <code>create-artifact</code> / <code>artifact-style</code> 三篇 markdown）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/skills.ts#L16-L657">packages/core/execution/src/skills.ts:16-657</a></li>
-  <li><code>execute</code> 標準呼叫格式 <code>tools.&lt;integration&gt;.&lt;owner&gt;.&lt;connection&gt;.&lt;tool&gt;(args)</code> 的規則定義：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/skills.ts#L57">packages/core/execution/src/skills.ts:57</a></li>
-  <li>session 真正建立的地方（<code>server.connect(transport)</code>，stdio 範例）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/apps/local/src/mcp.ts#L310-L313">apps/local/src/mcp.ts:310-313</a></li>
-  <li>“code mode” 一詞的專案自身定義：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/kernel/core/README.md#L3">packages/kernel/core/README.md:3</a></li>
+  <li><code>createExecutorMcpServer</code> 函式本體（到 <code>new McpServer(...)</code> 為止）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1111-L1230">packages/hosts/mcp/src/tool-server.ts:1111-1230</a></li>
+  <li><code>ExecutorMcpServerConfig</code> 型別定義（config 二選一：<code>ExecutionEngineConfig</code> 或現成的 <code>engine</code>）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L275-L279">packages/hosts/mcp/src/tool-server.ts:275-279</a></li>
+  <li><code>registerTool("execute", ...)</code>：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1551-L1563">packages/hosts/mcp/src/tool-server.ts:1551-1563</a></li>
+  <li><code>registerTool("skills", ...)</code>：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1566-L1591">packages/hosts/mcp/src/tool-server.ts:1566-1591</a></li>
+  <li><code>registerTool("resume", ...)</code>（model 模式 / browser 模式兩種版本）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/hosts/mcp/src/tool-server.ts#L1599-L1644">packages/hosts/mcp/src/tool-server.ts:1599-1644</a></li>
+  <li><code>skills</code> 文件內容本體（<code>execute</code> / <code>create-artifact</code> / <code>artifact-style</code> 三篇 markdown）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/skills.ts#L16-L657">packages/core/execution/src/skills.ts:16-657</a></li>
+  <li><code>execute</code> 標準呼叫格式 <code>tools.&lt;integration&gt;.&lt;owner&gt;.&lt;connection&gt;.&lt;tool&gt;(args)</code> 的規則定義：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/skills.ts#L57">packages/core/execution/src/skills.ts:57</a></li>
+  <li>session 真正建立的地方（<code>server.connect(transport)</code>，stdio 範例）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/apps/local/src/mcp.ts#L310-L313">apps/local/src/mcp.ts:310-313</a></li>
+  <li>“code mode” 一詞的專案自身定義：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/kernel/core/README.md#L3">packages/kernel/core/README.md:3</a></li>
 </ul>
 <p>延續前面，把 code 丟進沙盒之前，先製造一個 invoker（透過 <code>makeFullInvoker</code>）</p>
 <pre data-lang="typescript"><code>const invoker = makeFullInvoker(
@@ -371,41 +371,40 @@
 <pre data-lang="typescript"><code>fiber = yield* Effect.forkDetach(
   codeExecutor.execute(code, invoker)
 );</code></pre>
-<p>而在沙盒執行的code會透過 JS Proxy 來 call invoke，這個 inovke 方法實際主要吃兩個參數：path, args，初步會先檢查是不是search、executor.integrations.list、describe.tool，這些都是預先定義內部，如果都不是,就轉給內層 <code>makeExecutorToolInvoker</code>，再進入 <code>executor.execute</code> 的 6 道安檢流程，通過後才會真的打外部 API。</p>
+<p>而在沙盒執行的code會透過 JS Proxy 來 call invoke，這個 invoke 方法實際主要吃兩個參數：path, args，初步會先檢查是不是search、executor.integrations.list、describe.tool，這些都是預先定義內部，如果都不是,就轉給內層 <code>makeExecutorToolInvoker</code>，再進入 <code>executor.execute</code> 的 6 道安檢流程，通過後才會真的打外部 API。</p>
 <p class="refs-label">實作參考</p>
 <ul class="refs">
-  <li><code>makeFullInvoker</code> 定義（外層包裝：攔截 <code>search</code>/<code>executor.integrations.list</code>/<code>describe.tool</code>，其餘轉給內層）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L317-L321">packages/core/execution/src/engine.ts:317-321</a></li>
-  <li><code>makeFullInvoker</code> 呼叫 + <code>forkDetach</code> 進沙盒（就是上面兩段 code 的原文）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L697-L704">packages/core/execution/src/engine.ts:697-704</a></li>
-  <li>沙盒內把 <code>tools.xxx.yyy(...)</code> 轉成 <code>invoke({ path, args })</code> 的 JS Proxy（以 quickjs runtime 為例，其他 runtime 各自有一份）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/kernel/runtime-quickjs/src/index.ts#L230">packages/kernel/runtime-quickjs/src/index.ts:230</a></li>
-  <li><code>invoke({ path, args })</code> 本體、三個分支的起點：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L324">packages/core/execution/src/engine.ts:324</a>
+  <li><code>makeFullInvoker</code> 定義（外層包裝：攔截 <code>search</code>/<code>executor.integrations.list</code>/<code>describe.tool</code>，其餘轉給內層）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L317-L321">packages/core/execution/src/engine.ts:317-321</a></li>
+  <li><code>makeFullInvoker</code> 呼叫 + <code>forkDetach</code> 進沙盒（就是上面兩段 code 的原文）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L697-L704">packages/core/execution/src/engine.ts:697-704</a></li>
+  <li>沙盒內把 <code>tools.xxx.yyy(...)</code> 轉成 <code>invoke({ path, args })</code> 的 JS Proxy（以 quickjs runtime 為例，其他 runtime 各自有一份）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/kernel/runtime-quickjs/src/index.ts#L230">packages/kernel/runtime-quickjs/src/index.ts:230</a></li>
+  <li><code>invoke({ path, args })</code> 本體、三個分支的起點：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L324">packages/core/execution/src/engine.ts:324</a>
     <ul>
-      <li><code>path === "search"</code> 分支：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L325-L377">engine.ts:325-377</a></li>
-      <li><code>path === "executor.integrations.list"</code> 分支：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L378">engine.ts:378</a>（起點）</li>
-      <li><code>path === "describe.tool"</code> 分支：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L425">engine.ts:425</a>（起點）</li>
+      <li><code>path === "search"</code> 分支：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L325-L377">engine.ts:325-377</a></li>
+      <li><code>path === "executor.integrations.list"</code> 分支：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L378">engine.ts:378</a>（起點）</li>
+      <li><code>path === "describe.tool"</code> 分支：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L425">engine.ts:425</a>（起點）</li>
     </ul>
   </li>
-  <li>三個分支都沒中，轉給內層 <code>base.invoke({ path, args })</code>（即 <code>makeExecutorToolInvoker</code>，真正跨出沙盒、呼叫 <code>executor.execute</code> 的地方）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L460">engine.ts:460</a> / 定義於 <a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/tool-invoker.ts#L307">tool-invoker.ts:307</a></li>
-  <li><code>executor.execute</code> 的 6 道安檢流程入口：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6231-L6291">packages/core/sdk/src/executor.ts:6231-6291</a></li>
+  <li>三個分支都沒中，轉給內層 <code>base.invoke({ path, args })</code>（即 <code>makeExecutorToolInvoker</code>，真正跨出沙盒、呼叫 <code>executor.execute</code> 的地方）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/engine.ts#L460">engine.ts:460</a> / 定義於 <a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/execution/src/tool-invoker.ts#L307">tool-invoker.ts:307</a></li>
+  <li><code>executor.execute</code> 的 6 道安檢流程入口：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6231-L6291">packages/core/sdk/src/executor.ts:6231-6291</a></li>
 </ul>
-<p>這相關流程放在 <code>packages/core/sdk/src/executor.ts</code>，在真正打出api之前，會先做去fetch這支工具的相關資訊，例如使用者設定的 policyRules，並確認該操作是否有需要觸發使用者確認 (enforce approval)，確認後才去做 crendential resolution，把對應的 token 撈出來。</p>
+<p>這相關流程放在 <code>packages/core/sdk/src/executor.ts</code>，在真正打出api之前，會先做去fetch這支工具的相關資訊，例如使用者設定的 policyRules，並確認該操作是否有需要觸發使用者確認 (enforce approval)，確認後才去做 credential resolution，把對應的 token 撈出來。</p>
 <p>其他像是有做 Single-flight refresh gate，來確保同一時間只能有一個程序去 refresh token（大概是透過 Effect 的 <code>Deferred</code> 去做）來避免 race condition。</p>
 <p class="refs-label">實作參考</p>
 <ul class="refs">
-  <li>三路並行預讀（toolRow / policyRules / connectionRow 用 <code>Effect.forkChild</code> 平行發出）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6298-L6391">engine.ts 概念對應，實際在 executor.ts 6298-6391</a></li>
-  <li><code>approvalRequired</code> / <code>enforceApproval</code> 定義：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6152-L6186">executor.ts:6152-6186</a></li>
-  <li><code>enforceApproval</code> 實際被呼叫、擋住後續流程的地方：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6452">executor.ts:6452</a></li>
-  <li>credential resolution（<code>enforceApproval</code> 過關後才啟動的 <code>valuesFiber</code>）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6477-L6486">executor.ts:6477-6486</a></li>
-  <li>Single-Flight Refresh Gate 型別 + 建立：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L256-L269">executor.ts:256-269</a></li>
-  <li>Gate 的 key 產生方式（<code>connectionKey</code>）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L2204-L2205">executor.ts:2204-2205</a></li>
-  <li>核心邏輯 <code>refreshConnectionToken</code>（查 Map → 排隊等 / 發起 + <code>forkDetach</code>）：<a href="https://github.com/cjumeow/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L2897-L2943">executor.ts:2897-2943</a></li>
-  <li>Policies 設定頁面（截圖裡那個 UI，讓使用者自己新增 policy）：搜尋 <code>packages/react/src</code> 底下 policy 相關 route/component（尚未逐行核對，之後可補精確行號）</li>
+  <li>三路並行預讀（toolRow / policyRules / connectionRow 用 <code>Effect.forkChild</code> 平行發出）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6298-L6391">engine.ts 概念對應，實際在 executor.ts 6298-6391</a></li>
+  <li><code>approvalRequired</code> / <code>enforceApproval</code> 定義：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6152-L6186">executor.ts:6152-6186</a></li>
+  <li><code>enforceApproval</code> 實際被呼叫、擋住後續流程的地方：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6452">executor.ts:6452</a></li>
+  <li>credential resolution（<code>enforceApproval</code> 過關後才啟動的 <code>valuesFiber</code>）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L6477-L6486">executor.ts:6477-6486</a></li>
+  <li>Single-Flight Refresh Gate 型別 + 建立：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L256-L269">executor.ts:256-269</a></li>
+  <li>Gate 的 key 產生方式（<code>connectionKey</code>）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L2204-L2205">executor.ts:2204-2205</a></li>
+  <li>核心邏輯 <code>refreshConnectionToken</code>（查 Map → 排隊等 / 發起 + <code>forkDetach</code>）：<a href="https://github.com/Gjl1u9/executor/blob/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src/executor.ts#L2897-L2943">executor.ts:2897-2943</a></li>
 </ul>
 <p>最後，呼叫 <code>invokeWith(values)</code> 把 credential resolution + integration 設定塞進<code>credential</code> 連同 <code>args</code> 參數一起交給 <code>invokeTool(...)</code>。再把 api 轉交給對應 plugin 的 <code>backing.ts</code>，以 openAPI 為例，這裡描述了該工具對應哪個http method、path。</p>
 <p class="refs-label">實作參考</p>
 <ul class="refs">
-  <li><code>invokeWith</code> / <code>invokeTool(...)</code> 交接點：<a href="https://github.com/cjumeow/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src">packages/core/sdk/src/</a></li>
-  <li>OpenAPI plugin 的 <code>invokeTool</code> 轉接層：<a href="https://github.com/cjumeow/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/openapi/src/sdk">packages/plugins/openapi/src/sdk/</a>（<code>plugin.ts</code> 薄轉接、<code>backing.ts</code> 查 operation binding + 渲染 credential、<code>invoke.ts</code> 組 request + 真正 <code>client.execute</code>）</li>
-  <li>其他協定的對照組（同一個 <code>invokeTool</code> 介面，換掉協定細節）：<a href="https://github.com/cjumeow/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/mcp/src/sdk">packages/plugins/mcp/src/sdk/</a>、<a href="https://github.com/cjumeow/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/graphql/src/sdk">packages/plugins/graphql/src/sdk/</a></li>
+  <li><code>invokeWith</code> / <code>invokeTool(...)</code> 交接點：<a href="https://github.com/Gjl1u9/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/core/sdk/src">packages/core/sdk/src/</a></li>
+  <li>OpenAPI plugin 的 <code>invokeTool</code> 轉接層：<a href="https://github.com/Gjl1u9/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/openapi/src/sdk">packages/plugins/openapi/src/sdk/</a>（<code>plugin.ts</code> 薄轉接、<code>backing.ts</code> 查 operation binding + 渲染 credential、<code>invoke.ts</code> 組 request + 真正 <code>client.execute</code>）</li>
+  <li>其他協定的對照組（同一個 <code>invokeTool</code> 介面，換掉協定細節）：<a href="https://github.com/Gjl1u9/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/mcp/src/sdk">packages/plugins/mcp/src/sdk/</a>、<a href="https://github.com/Gjl1u9/executor/tree/eaa1f3a57ffff88aede8e83783ea7ed4471aec1f/packages/plugins/graphql/src/sdk">packages/plugins/graphql/src/sdk/</a></li>
 </ul>
         </div>
       </section>
@@ -414,7 +413,7 @@
 
   <footer>
     <div class="follow">Follow
-      <a href="#"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a>
+      <a href="https://github.com/Gjl1u9"><svg class="ico"><use href="#i-gh"/></svg>GitHub</a>
     </div>
     <span class="folio">i</span>
   </footer>
